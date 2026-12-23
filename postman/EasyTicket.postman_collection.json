@@ -1,0 +1,1873 @@
+{
+  "info": {
+    "name": "EasyTicket",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "ticketId",
+      "value": "1"
+    },
+    {
+      "key": "txn",
+      "value": ""
+    },
+    {
+      "key": "resetCode",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "GET /api/users/profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/profile",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/users/profile",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/users/profile",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\",\n  \"city\": \"Bengaluru\",\n  \"interests\": \"Concerts\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/users/change-password",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/users/change-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetCode}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/users/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/users/logout",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reviews",
+      "item": [
+        {
+          "name": "PUT /api/reviews/{id}",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/reviews/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"rating\": 5,\n  \"comment\": \"Great music\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/reviews/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/reviews/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/reviews",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reviews",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"rating\": 5,\n  \"comment\": \"Great music\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "organizer",
+      "item": [
+        {
+          "name": "PUT /api/organizer/venues/{id}",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/organizer/venues/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\",\n  \"address\": \"12 Park Rd\",\n  \"state\": \"Karnataka\",\n  \"description\": \"An evening of music\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/organizer/events/{id}",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/organizer/events/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Monsoon Live\",\n  \"description\": \"An evening of music\",\n  \"category\": 1,\n  \"city\": \"Bengaluru\",\n  \"language\": \"English\",\n  \"age\": \"12+\",\n  \"duration\": 120,\n  \"poster\": \"\",\n  \"banner\": \"\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/organizer/events/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/organizer/events/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/organizer/venues",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/organizer/venues",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/organizer/venues",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/organizer/venues",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\",\n  \"address\": \"12 Park Rd\",\n  \"city\": \"Bengaluru\",\n  \"state\": \"Karnataka\",\n  \"description\": \"An evening of music\",\n  \"rows\": 6,\n  \"columns\": 10,\n  \"disabled\": \"\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/organizer/events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/organizer/events",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/organizer/events",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/organizer/events",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Monsoon Live\",\n  \"description\": \"An evening of music\",\n  \"category\": 1,\n  \"city\": \"Bengaluru\",\n  \"language\": \"English\",\n  \"age\": \"12+\",\n  \"duration\": 120,\n  \"poster\": \"\",\n  \"banner\": \"\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/organizer/events/{id}/submit",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/organizer/events/{{id}}/submit",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/organizer/events/{id}/shows",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/organizer/events/{{id}}/shows",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"venue\": 1,\n  \"starts\": \"2030-04-02T11:00:00Z\",\n  \"opens\": \"2026-01-01T00:00:00Z\",\n  \"closes\": \"2030-04-02T10:00:00Z\",\n  \"regular\": 199,\n  \"premium\": 350,\n  \"vip\": 499\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/organizer/shows",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/organizer/shows",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/organizer/bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/organizer/bookings",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/organizer/analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/organizer/analytics",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/organizer/shows/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/organizer/shows/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "PUT /api/admin/categories/{id}",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/admin/categories/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/admin/categories/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/categories/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/coupons",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/coupons",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/coupons",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/coupons",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"EASY10\",\n  \"kind\": \"PERCENT\",\n  \"amount\": 10,\n  \"minimum\": 100,\n  \"cap\": 150,\n  \"expires\": \"2030-04-01T00:00:00Z\",\n  \"quota\": 100,\n  \"firstOnly\": false,\n  \"eventId\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/admin/categories",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/categories",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/admin/users/{id}/block",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/users/{{id}}/block",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/admin/users/{id}/unblock",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/users/{{id}}/unblock",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/admin/events/{id}/reject",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/events/{{id}}/reject",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/admin/events/{id}/approve",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/events/{{id}}/approve",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/admin/coupons/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/admin/coupons/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/events",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/bookings",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/analytics",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/reviews",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/refunds",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/refunds",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/payments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/payments",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/organizers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/organizers",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/admin/audit-logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/audit-logs",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/admin/reviews/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/reviews/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wishlist",
+      "item": [
+        {
+          "name": "POST /api/wishlist/{id}",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/wishlist/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/wishlist/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/wishlist/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/wishlist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wishlist",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "waiting-list",
+      "item": [
+        {
+          "name": "POST /api/waiting-list",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/waiting-list",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showId\": 1,\n  \"quantity\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/waiting-list/my-entries",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/waiting-list/my-entries",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/waiting-list/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/waiting-list/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tickets",
+      "item": [
+        {
+          "name": "POST /api/tickets/verify",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/tickets/verify",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{ticketId}}\",\n  \"confirm\": false\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/tickets/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tickets/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/tickets/{id}/download",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tickets/{{id}}/download",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "seats",
+      "item": [
+        {
+          "name": "POST /api/seats/reserve",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/seats/reserve",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showId\": 1,\n  \"seats\": [\n    2\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/seats/release",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/seats/release",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"reason\": \"Schedule conflict\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bookings",
+      "item": [
+        {
+          "name": "POST /api/bookings",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showId\": 1,\n  \"seats\": [\n    2\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/bookings/{id}/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookings/{{id}}/cancel",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Schedule conflict\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/bookings/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/bookings/my-bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/my-bookings",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recent",
+      "item": [
+        {
+          "name": "POST /api/recent/{id}",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/recent/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/recent",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recent",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "item": [
+        {
+          "name": "POST /api/payments/verify",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/verify",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"txn\": \"{{txn}}\",\n  \"success\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/payments/create",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/create",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"method\": \"UPI\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))",
+                  "if(pm.response.code===200)pm.collectionVariables.set(\"txn\",pm.response.json().txn)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/payments/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "coupons",
+      "item": [
+        {
+          "name": "POST /api/coupons/validate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/coupons/validate",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"code\": \"EASY10\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "POST /api/auth/reset-password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/reset-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetCode}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\",\n  \"email\": \"demo{{$timestamp}}@example.test\",\n  \"password\": \"{{password}}\",\n  \"role\": \"CUSTOMER\",\n  \"city\": \"Bengaluru\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"guest@example.test\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))",
+                  "if(pm.response.code===200)pm.collectionVariables.set(\"token\",pm.response.json().token)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/forgot-password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/forgot-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"guest@example.test\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "item": [
+        {
+          "name": "PATCH /api/notifications/{id}/read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/notifications/{{id}}/read",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/notifications/read-all",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/notifications/read-all",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shows",
+      "item": [
+        {
+          "name": "GET /api/shows/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shows/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/shows/{id}/seats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shows/{{id}}/seats",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "item": [
+        {
+          "name": "GET /api/events/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/{{id}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/{id}/shows",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/{{id}}/shows",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/{id}/reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/{{id}}/reviews",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/trending",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/trending",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/search",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/recommended",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/recommended",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/events/upcoming",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/upcoming",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog",
+      "item": [
+        {
+          "name": "GET /api/catalog",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/catalog",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No server error\", () => pm.expect(pm.response.code).below(500))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

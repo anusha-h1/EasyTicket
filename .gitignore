@@ -1,0 +1,12 @@
+node_modules/
+target/
+dist/
+.env*
+!.env.example
+.local/
+*.log
+.idea/
+*.iml
+.classpath
+.project
+.settings/
