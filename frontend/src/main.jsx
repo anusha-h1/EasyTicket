@@ -378,6 +378,12 @@ function App() {
       }}
     >
       <Toast />
+      {import.meta.env.VITE_SHOWCASE === "true" && (
+        <div className="demo-notice">
+          Portfolio demo · Use fictional details and a unique test password.
+          Payments are simulated and data may reset.
+        </div>
+      )}
       <Header />
       <main className="wrap">
         <Boundary key={loc.pathname}>

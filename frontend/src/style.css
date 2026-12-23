@@ -1,3 +1,10 @@
+.demo-notice {
+  text-align: center;
+  padding: 6px 14px;
+  font-size: 13px;
+  background: #251553;
+  color: #fff;
+}
 * {
   box-sizing: border-box;
 }

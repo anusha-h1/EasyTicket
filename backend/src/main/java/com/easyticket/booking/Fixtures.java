@@ -33,10 +33,12 @@ class Fixtures implements CommandLineRunner {
     for (String role : List.of("ADMIN", "CUSTOMER", "ORGANIZER"))
       db.run("insert ignore into roles(name) values(?)", role);
     if (
-      !env.matchesProfiles("(dev | test) & !prod") ||
+      !env.matchesProfiles("(dev | test | showcase) & !prod") ||
       db.count("select count(*) from users") > 0
     ) return;
-    String password = env.getRequiredProperty("DEMO_PASSWORD");
+    String password = env.matchesProfiles("showcase")
+      ? "Showcase9-" + UUID.randomUUID()
+      : env.getRequiredProperty("DEMO_PASSWORD");
     String[] cities = {
       "Bengaluru",
       "Hubballi",

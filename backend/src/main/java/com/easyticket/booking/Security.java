@@ -116,6 +116,12 @@ class Security {
           .permitAll()
           .requestMatchers(
             HttpMethod.GET,
+            "/", "/index.html", "/assets/**", "/art/**", "/logo.svg",
+            "/explore", "/events/*", "/shows/*", "/login", "/register",
+            "/forgot", "/reset", "/change", "/profile", "/notifications",
+            "/staff/**", "/wishlist", "/bookings", "/bookings/*", "/tickets/*",
+            "/waiting", "/About", "/Contact", "/FAQ", "/Terms", "/Privacy",
+            "/healthz",
             "/api/events/**",
             "/api/shows/**",
             "/api/catalog"
