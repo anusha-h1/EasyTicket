@@ -381,7 +381,7 @@ function App() {
       {import.meta.env.VITE_SHOWCASE === "true" && (
         <div className="demo-notice">
           Portfolio demo · Use fictional details and a unique test password.
-          Payments are simulated and data may reset.
+          Showtimes and prices are fictional. Payments are simulated and data may reset.
         </div>
       )}
       <Header />

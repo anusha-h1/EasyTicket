@@ -20,6 +20,22 @@ import org.springframework.web.bind.annotation.*;
 @Service
 @RequiredArgsConstructor
 class Fixtures implements CommandLineRunner {
+  // The films are real. The showcases, venues, prices and availability are fictional.
+  private record Film(String title, String language, int minutes, String synopsis) {}
+  private static final List<Film> FILMS = List.of(
+    new Film("Kantara", "Kannada", 150,
+      "2022 · Rishab Shetty. In coastal Karnataka, a village faces a dispute over forest land that draws Shiva into the story of a sacred promise."),
+    new Film("K.G.F: Chapter 2", "Kannada", 169,
+      "2022 · Prashanth Neel. Rocky controls the Kolar Gold Fields, but rival powers and the government threaten his hold on the mines."),
+    new Film("777 Charlie", "Kannada", 164,
+      "2022 · Kiranraj K. A stray Labrador disrupts Dharma’s solitary routine and sets the unlikely pair on a journey towards the snow."),
+    new Film("RRR", "Telugu", 184,
+      "2022 · S. S. Rajamouli. Two men become friends in colonial India, unaware that their secret missions will put them on opposite sides."),
+    new Film("3 Idiots", "Hindi", 170,
+      "2009 · Rajkumar Hirani. Farhan and Raju set out to find Rancho, the friend who made them rethink success at engineering college."),
+    new Film("Vikram", "Tamil", 173,
+      "2022 · Lokesh Kanagaraj. An investigation into a string of killings leads Amar into a covert operation against a drug syndicate.")
+  );
 
   final Store db;
   final Accounts accounts;
@@ -65,7 +81,7 @@ class Fixtures implements CommandLineRunner {
     };
     String[] names = {
       "Neon Horizon",
-      "The Last Orbit",
+      null,
       "Bengaluru Derby",
       "Off Script",
       "Letters at Dusk",
@@ -74,7 +90,7 @@ class Fixtures implements CommandLineRunner {
       "Echo Fields",
       "After Light",
       "Campus Beats",
-      "Chasing Dawn",
+      null,
       "Acoustic Nights",
       "The Long Run",
       "No Filter",
@@ -84,7 +100,7 @@ class Fixtures implements CommandLineRunner {
       "Pulse",
       "Colour Theory",
       "Open Stage",
-      "Night Train",
+      null,
       "Bassline",
       "Match Day",
       "Laugh Lines",
@@ -94,7 +110,7 @@ class Fixtures implements CommandLineRunner {
       "Sound Garden",
       "Perspectives",
       "Freshers Live",
-      "Sea of Stars",
+      null,
       "Vinyl Sessions",
       "City Cup",
       "Mic Check",
@@ -183,17 +199,24 @@ class Fixtures implements CommandLineRunner {
       "insert into coupons(code,kind,amount,minimum,cap,expires,quota,first_only) values('EASY10','PERCENT',10,100,150,utc_timestamp()+interval 90 day,500,0),('WELCOME','FIXED',75,200,75,utc_timestamp()+interval 30 day,100,1)"
     );
     var now = Instant.now();
-    for (int n = 0; n < names.length; n++) {
-      int h = n < 16 ? n % 7 : 7 + ((n - 16) % 6);
+    for (int n = 0; n < names.length + cities.length * FILMS.size(); n++) {
+      if (n < names.length && names[n] == null) continue;
+      int slot = n - names.length;
+      int filmIndex = slot % FILMS.size();
+      Film film = slot >= 0 ? FILMS.get(filmIndex) : null;
+      int cityIndex = slot / FILMS.size();
+      int h = film != null ? (cityIndex == 0 ? 2 : 6 + cityIndex)
+        : n < 16 ? n % 7 : 7 + ((n - 16) % 6);
       String city = cities[Math.max(0, h - 6)];
-      int k = n < 10 ? n : n % 10 == 0 ? 1 : n % 10 == 1 ? 0 : n % 10;
-      String art = "/art/" + (n % 10) + ".svg";
+      int k = film != null ? 1 : n > 9 && n % 10 == 1 ? 0 : n % 10;
+      String art = "/art/" + (film == null ? n % 10 : 10 + filmIndex) + ".svg";
+      int minutes = film == null ? 120 : film.minutes();
       long event = catalog.save(
         h == 12 ? second : owner,
         null,
         new Catalog.Event(
-          names[n],
-          List.of(
+          film == null ? names[n] : film.title(),
+          film != null ? film.synopsis() + " Demo screening only. Showtimes and prices are fictional." : List.of(
             "An electric night of live music, immersive lights and a full-band encore.",
             "A sweeping story of courage and discovery on the big screen.",
             "Experience the rivalry from the stands as two local favourites face off.",
@@ -207,15 +230,19 @@ class Fixtures implements CommandLineRunner {
           ).get(k),
           cats.get(k),
           city,
-          n % 3 == 1 ? "Kannada" : "English",
-          "12+",
-          120,
+          film != null ? film.language() : n % 3 == 1 ? "Kannada" : "English",
+          film == null ? "12+" : "Demo screening",
+          minutes,
           art,
           art
         )
       );
       for (int t = 0; t < 2; t++) {
-        Instant start = LocalDate.now(ZoneOffset.UTC)
+        // 09:00 and 13:00 IST leave room for the evening events at 17:00.
+        Instant start = film != null
+          ? LocalDate.now(ZoneId.of("Asia/Kolkata")).plusDays(filmIndex + 2)
+              .atTime(9 + t * 4, 0).atZone(ZoneId.of("Asia/Kolkata")).toInstant()
+          : LocalDate.now(ZoneOffset.UTC)
           .plusDays(n + 3)
           .atTime(11 + t * 3, 30)
           .toInstant(ZoneOffset.UTC);
@@ -224,7 +251,7 @@ class Fixtures implements CommandLineRunner {
           event,
           venues.get(h),
           start,
-          start.plusSeconds(7200),
+          start.plusSeconds(minutes * 60L),
           now.minusSeconds(3600),
           start
         );

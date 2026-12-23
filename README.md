@@ -10,7 +10,7 @@ The free service may take a few minutes to wake up. Choose Bengaluru, open **Neo
 
 This demo starts with fresh sample events. Accounts and bookings reset when the service sleeps, restarts or redeploys. The development accounts below are for local use only.
 
-A portfolio application for discovering events, holding numbered seats, paying in a simulator and validating QR tickets. Organizers publish performances, an administrator reviews them and customers can manage their reservations. The demo uses fictional listings and original illustrated posters.
+A portfolio application for discovering events, holding numbered seats, paying in a simulator and validating QR tickets. Organizers publish performances, an administrator reviews them and customers can manage their reservations. [Browse six real films](https://easyticket-anusha.onrender.com/explore?category=Movies) with original illustrations and fictional screenings. See the [film catalog and references](docs/films.md).
 
 [Architecture](docs/architecture.md) · [ER diagram](docs/er-diagram.md) · [API examples](docs/api-documentation.md) · [Progress and limitations](docs/progress.md) · [Interview notes](docs/interview.md) · [Résumé](docs/resume.md)
 
@@ -102,7 +102,7 @@ Only a fresh database using the dev profile receives demo accounts. All five use
 | stage@example.test | Second organizer · inspect owner isolation |
 | admin@example.test | Admin · approve a submission, moderate users and inspect reports |
 
-The seed creates 10 categories, 7 cities, 13 venues, 40 events, 80 show records including historical screenings, three seating tiers, paid examples and reviews. Try EASY10 or WELCOME. Choose a new empty development schema to regenerate date-relative data. Never enable dev or test against a production database.
+The seed creates 10 categories, 7 cities, 13 venues, 78 event listings and 156 show records including historical performances, three seating tiers, paid examples and reviews. Each city gets the same six films. Try EASY10 or WELCOME. Choose a new empty development schema to regenerate date-relative data. Never enable dev or test against a production database.
 
 ## Verification
 

@@ -86,7 +86,7 @@ function Card({ item: e, wish }) {
           )}
         </div>
         <small>
-          {e.genre} · {e.city}
+          {e.genre === "Movies" && e.language ? e.language : e.genre} · {e.city}
         </small>
         <h3>{e.title}</h3>
         {e.starts && (
@@ -223,7 +223,7 @@ export function Home() {
                       {
                         [
                           "Recommended for you",
-                          "Trending movies",
+                          "Movies on the big screen",
                           "Upcoming concerts",
                           "Popular sports",
                           "Comedy shows",
