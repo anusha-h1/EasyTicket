@@ -4,6 +4,12 @@
 
 **Your tickets, made simple.**
 
+**[Open the live EasyTicket demo](https://easyticket-anusha.onrender.com/)**
+
+The free service may take a few minutes to wake up. Choose Bengaluru, open **Neon Horizon**, and create a customer account with fictional details and a unique test password. Select a seat and use the simulated checkout to download a QR ticket. No money changes hands.
+
+This demo starts with fresh sample events. Accounts and bookings reset when the service sleeps, restarts or redeploys. The development accounts below are for local use only.
+
 A portfolio application for discovering events, holding numbered seats, paying in a simulator and validating QR tickets. Organizers publish performances, an administrator reviews them and customers can manage their reservations. The demo uses fictional listings and original illustrated posters.
 
 [Architecture](docs/architecture.md) · [ER diagram](docs/er-diagram.md) · [API examples](docs/api-documentation.md) · [Progress and limitations](docs/progress.md) · [Interview notes](docs/interview.md) · [Résumé](docs/resume.md)
@@ -134,9 +140,11 @@ The smoke script checks public reads, malformed authentication bodies and protec
 
 ## Deployment notes
 
+The public demo runs the root Dockerfile as one free Render web service in Singapore. Spring Boot serves the compiled React app and the API at the same origin. MySQL listens only on loopback inside the container. The showcase profile generates random credentials at startup, and /healthz reports ready after the initial catalog loads. Automatic deploys are off. To release new code, manually deploy the latest main commit from the Render dashboard.
+
 Build backend/ with Maven and frontend/ with npm ci and npm run build. Deploy the executable JAR with Java 21. Serve frontend/dist through an HTTPS web server, route /api to Spring, and fall back to index.html for client navigation. Configure SPRING_PROFILES_ACTIVE=prod, a stable high-entropy JWT_SECRET, exact FRONTEND_URL, database credentials and optional mail settings through the deployment environment. Replace the local JDBC URL via SPRING_DATASOURCE_URL with a TLS-verified database URL. Apply the schema in a managed migration and disable automatic initialization with SPRING_SQL_INIT_MODE=never only after provisioning the tables and roles. To bootstrap an admin, register an account you control and promote its verified user ID through an authorized database administrator, incrementing users.version to revoke old tokens. Public registration cannot set ADMIN.
 
-This is a local portfolio build. Before accepting real customers, integrate a verified payment provider, replace the demo legal and support text, add monitoring, review secrets and privacy controls, run load tests and test backups. Future improvements include per-seat lock benchmarking, durable notification delivery, object storage for uploads and WebSocket updates.
+This is a resettable portfolio demo. Before accepting real customers, provision persistent MySQL storage, integrate a verified payment provider, replace the demo legal and support text, add monitoring, review secrets and privacy controls, run load tests and test backups. Future improvements include per-seat lock benchmarking, durable notification delivery, object storage for uploads and WebSocket updates.
 
 ## Author
 
